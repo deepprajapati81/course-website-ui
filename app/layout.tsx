@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
+import { CssBaseline } from "@mui/material";
+import {Box} from "@mui/material";
+import Navbar from "@/component/common/Navbar";
+import Footer from "@/component/common/Footer";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -26,8 +30,31 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      ><AppRouterCacheProvider>
+<CssBaseline/>
+  <Box
+  sx={{
+    display: "flex",
+    flexDirection: "column",
+    backgroundColor: "#F7F7F8",
+    minHeight: "100vh",
+    overflowX: "hidden", 
+  }}
+>
+  <Navbar />
+
+  {/* Content Wrapper */}
+  <Box
+    sx={{
+      mt: "70px", 
+      width: "100%",
+    }}
+  >
+    {children}
+  </Box>
+  <Footer/>
+</Box>
+      </AppRouterCacheProvider>
       </body>
     </html>
   );
